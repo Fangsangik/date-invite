@@ -95,9 +95,6 @@
   #open:hover{background:#ad5540}
   #open:active{transform:translateY(1px)}
   #open:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-  .rsv{display:block;margin:26px auto 0;width:max-content;font-family:var(--ui);font-size:11.5px;letter-spacing:.08em;
-    color:var(--seal);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
-  .rsv:hover{border-bottom-color:var(--seal)}
   .card a{color:var(--fn);text-decoration:underline;text-underline-offset:3px}
 
   /* ── 편지 ────────────────────────────────────── */
@@ -263,7 +260,6 @@
     <hr class="rule">
     <p class="note">생일 초대장<br>천천히 열어봐.</p>
     <button id="open">열어보기</button>
-    <a class="rsv" id="rsv" target="_blank" rel="noopener">예약 확인하기 (캐치테이블) &rarr;</a>
   </div>
 </div>
 
@@ -343,8 +339,7 @@ const LINES = [
   [X("TODAY"), P("    = "), B("datetime"), P("."), F("date"), P("."), F("today"), P("()")],
   [],
   [X("WHEN"), P("  = "), S('"' + CFG.when2 + '"')],
-  [X("WHERE"), P(" = "), S('"' + CFG.where2 + '"')],
-  [X("LINK"), P("  = "), S('"' + CFG.link + '"'), P("  "), C("# 예약 확인")],
+  [X("WHERE"), P(" = "), K("None"), P("  "), C("# 좋아를 누르면 공개")],
   [],
   [K("def"), P(" "), F("countdown"), P("(person):")],
   [P("    "), S('"""')],
@@ -491,7 +486,6 @@ async function accept(box){
 /* ── 표지 ───────────────────────────────────── */
 document.getElementById("cover-label").textContent = CFG.left > 0 ? "D-" + CFG.left : "D-DAY";
 document.getElementById("cover-who").textContent = CFG.to + "에게";
-document.getElementById("rsv").href = CFG.link;
 
 /* ── 편지 채우기 ─────────────────────────────── */
 const letter=document.getElementById("letter");
