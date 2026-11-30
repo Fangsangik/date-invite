@@ -351,7 +351,7 @@ const LINES = [
   ...CFG.letter.map(l => [P("    "), S(l)]),
   [P("    "), S('"""')],
   [P("    left = (BIRTHDAY - TODAY).days"), P("    "), C("# 생일까지 " + CFG.left + "일")],
-  [P("    "), K("return"), P(" "), K("f"), S('"{person}아 좋은 하루 같이 보내자"')],
+  [P("    "), K("return"), P(" "), S('"' + CFG.msg + '"')],
   [],
   [K("if"), P(" "), X("__name__"), P(" == "), S('"__main__"'), P(":")],
   [P("    "), B("print"), P("("), F("countdown"), P("("), S('"' + CFG.to + '"'), P("))")],
