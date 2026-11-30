@@ -130,15 +130,14 @@
     font-family:var(--ui);font-size:10px;letter-spacing:.3em;
     text-transform:uppercase;color:var(--ink-dim);margin:0 0 22px;
   }
-  #dev{
-    display:block;width:100%;margin-top:30px;
-    font-family:var(--ui);font-size:12px;letter-spacing:.1em;
-    padding:12px 18px;border-radius:0;cursor:pointer;
-    background:transparent;border:1px solid #d6c3a9;color:#7a6252;
-    transition:background .2s,color .2s,border-color .2s;
+  .count{
+    margin:30px 0 0;text-align:center;
+    font-family:var(--ui);font-size:11px;letter-spacing:.14em;color:var(--ink-dim);
   }
-  #dev:hover{background:var(--seal);border-color:var(--seal);color:#fff6ec}
-  #dev:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .count b{
+    display:inline-block;min-width:1.6em;
+    font-family:var(--mono);font-size:14px;font-weight:400;color:var(--seal);
+  }
 
   /* ── IDE ─────────────────────────────────────── */
   .win{
@@ -273,7 +272,7 @@
     <p class="dday" id="dday"></p>
     <div class="body" id="ltext"></div>
     <p class="sign"></p>
-    <button id="dev">개발자 버전으로 보기 &rarr;</button>
+    <p class="count">코드 실행까지 <b id="count">10</b>초</p>
   </div>
 </div>
 
@@ -507,14 +506,15 @@ document.getElementById("open").addEventListener("click", ()=>{
   cover.classList.add("gone");
   letter.classList.add("on");
   setTimeout(()=>cover.remove(), skip?0:550);
-  devTimer = setTimeout(goDev, 10000);   // 10초 뒤 자동 전환
+  let n = 10; const el = document.getElementById("count");
+  devTimer = setInterval(()=>{ n--; el.textContent = n; if(n<=0) goDev(); }, 1000);   // 10초 카운트다운 후 자동 전환
 });
 
-/* 편지 → 개발자 버전 (버튼을 누르거나 10초 뒤 자동) */
+/* 편지 → 개발자 버전 (카운트다운 끝나면 자동) */
 let devTimer;
 function goDev(){
   if(started) return;
-  clearTimeout(devTimer);
+  clearInterval(devTimer);
   started = true;
   letter.classList.add("gone");
   setTimeout(()=>{
@@ -524,7 +524,6 @@ function goDev(){
     type();
   }, skip?0:450);
 }
-document.getElementById("dev").addEventListener("click", goDev);
 </script>
 
 
