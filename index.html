@@ -215,7 +215,7 @@
   .console p{margin:0}
 
   .ask{margin-top:14px;font-family:var(--mono);font-size:clamp(14px,2.6vw,17px);color:#3a2a22;}
-  .choices{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap;align-items:center;}
+  .choices{display:flex;gap:14px;margin:20px 0 18px;flex-wrap:wrap;align-items:center;}
   button{
     font-family:var(--mono);font-size:14px;white-space:nowrap;
     padding:11px 26px;border-radius:6px;cursor:pointer;
@@ -338,7 +338,7 @@ const LINES = [
   [X("TODAY"), P("    = "), B("datetime"), P("."), F("date"), P("."), F("today"), P("()")],
   [],
   [X("WHEN"), P("  = "), S('"' + CFG.when2 + '"')],
-  [X("WHERE"), P(" = "), K("None"), P("  "), C("# 좋아를 누르면 공개")],
+  [X("WHERE"), P(" = "), K("None")],
   [],
   [K("def"), P(" "), F("countdown"), P("(person):")],
   [P("    "), S('"""')],
