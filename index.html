@@ -1,0 +1,537 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body>
+<title>생일 초대장</title>
+
+<style>
+  :root{
+    /* editor (Darcula) */
+    --bg:#241c18;
+    --chrome:#30261f;
+    --chrome-2:#2b221c;
+    --line:#48392f;
+    --txt:#e8d9c8;
+    --dim:#9a8674;
+    --kw:#e08a5a;
+    --str:#c9a24a;
+    --num:#e2a07a;
+    --fn:#f0b27a;
+    --const:#d98c8c;
+    --caret:#f0b27a;
+    /* cover (paper) */
+    --paper:#f7eee0;
+    --paper-2:#efe3d1;
+    --ink:#3a2a22;
+    --ink-dim:#8a7161;
+    --seal:#c2634a;
+    --mono:"JetBrains Mono","SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --serif:Georgia,AppleMyungjo,"Nanum Myeongjo","Times New Roman",serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:#1b1512;
+    color:var(--txt);
+    font-family:var(--ui);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:26px;padding:5vh 16px 6vh;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ── 표지 ────────────────────────────────────── */
+  .cover{
+    position:fixed;inset:0;z-index:20;
+    background:#1b1512;
+    display:flex;align-items:center;justify-content:center;
+    padding:20px;
+    transition:opacity .55s ease;
+  }
+  .cover.gone{opacity:0;pointer-events:none;}
+  .invite{
+    width:min(360px,100%);
+    background:var(--paper);
+    color:var(--ink);
+    padding:34px 30px 30px;
+    border:1px solid #dcc9b2;
+    box-shadow:0 20px 50px rgba(0,0,0,.55);
+    text-align:center;
+    position:relative;
+    animation:rise .7s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .invite::before{
+    content:"";position:absolute;inset:8px;
+    border:1px solid #e3d3bd;pointer-events:none;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .eyebrow{
+    margin:0;font-family:var(--ui);font-size:10px;
+    letter-spacing:.42em;text-indent:.42em;
+    color:var(--ink-dim);text-transform:uppercase;
+  }
+  .invite h1{
+    font-family:var(--serif);font-weight:400;
+    font-size:44px;line-height:1.1;margin:16px 0 6px;
+    letter-spacing:.01em;
+  }
+  .invite .who{
+    font-family:var(--serif);font-size:15px;color:var(--ink-dim);margin:0;
+  }
+  .rule{
+    width:44px;height:1px;background:#cfb89c;
+    margin:22px auto;border:0;
+  }
+  .invite .note{
+    font-family:var(--serif);font-size:14.5px;line-height:1.9;
+    margin:0 0 24px;color:#4e3b31;
+  }
+  #open{
+    font-family:var(--ui);font-size:12px;letter-spacing:.16em;
+    text-transform:uppercase;
+    padding:11px 24px;border-radius:0;
+    background:var(--seal);border:1px solid var(--seal);color:#fff6ec;
+    cursor:pointer;transition:background .2s,transform .12s;
+  }
+  #open:hover{background:#ad5540}
+  #open:active{transform:translateY(1px)}
+  #open:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .rsv{display:block;margin:26px auto 0;width:max-content;font-family:var(--ui);font-size:11.5px;letter-spacing:.08em;
+    color:var(--seal);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+  .rsv:hover{border-bottom-color:var(--seal)}
+  .card a{color:var(--fn);text-decoration:underline;text-underline-offset:3px}
+
+  /* ── 편지 ────────────────────────────────────── */
+  .letter{
+    display:none;width:100%;
+    justify-content:center;
+    transition:opacity .45s ease;
+  }
+  .letter.on{display:flex}
+  .letter.gone{opacity:0}
+  .sheet{
+    width:min(520px,100%);
+    background:var(--paper);color:var(--ink);
+    padding:44px 40px 34px;
+    border:1px solid #dcc9b2;
+    box-shadow:0 20px 50px rgba(0,0,0,.55);
+    animation:rise .7s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .sheet .body{
+    font-family:var(--serif);font-size:16px;line-height:2;
+    color:#43322a;
+  }
+  .sheet .body p{margin:0}
+  .sheet .body p.gap{height:1.1em}
+  .sheet .sign{
+    font-family:var(--serif);font-size:15px;color:var(--ink-dim);
+    text-align:right;margin:26px 0 0;
+  }
+  .sheet .dday{
+    font-family:var(--ui);font-size:10px;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--ink-dim);margin:0 0 22px;
+  }
+  #dev{
+    display:block;width:100%;margin-top:30px;
+    font-family:var(--ui);font-size:12px;letter-spacing:.1em;
+    padding:12px 18px;border-radius:0;cursor:pointer;
+    background:transparent;border:1px solid #d6c3a9;color:#7a6252;
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  #dev:hover{background:var(--seal);border-color:var(--seal);color:#fff6ec}
+  #dev:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+  /* ── IDE ─────────────────────────────────────── */
+  .win{
+    width:min(900px,100%);
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.6), 0 2px 0 rgba(255,255,255,.03) inset;
+    display:none;flex-direction:column;
+    opacity:0;transition:opacity .5s ease;
+  }
+  .win.up{display:flex;opacity:1}
+
+  .titlebar{
+    background:var(--chrome);border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:10px;padding:9px 12px;
+  }
+  .dot{width:11px;height:11px;border-radius:50%;display:inline-block;}
+  .dot.r{background:#ec6a5e}.dot.y{background:#f4bf4f}.dot.g{background:#61c454}
+  .title{font-size:12px;color:var(--dim);margin-left:6px;letter-spacing:.02em;}
+
+  .tabs{background:var(--chrome-2);border-bottom:1px solid var(--line);display:flex;font-size:12px;}
+  .tab{padding:7px 14px;color:var(--dim);border-right:1px solid var(--line);}
+  .tab.on{color:var(--txt);background:var(--bg);box-shadow:inset 0 -2px 0 var(--fn);}
+
+  .editor{
+    display:flex;font-family:var(--mono);font-size:13.5px;line-height:1.62;
+    max-height:min(56vh,430px);overflow:auto;
+    scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+  }
+  .gutter{
+    padding:14px 10px 18px 14px;color:#6b5848;text-align:right;
+    user-select:none;font-variant-numeric:tabular-nums;white-space:pre;
+  }
+  .code{
+    margin:0;padding:14px 18px 18px 8px;
+    white-space:pre;flex:1;tab-size:4;
+  }
+  .cm{color:var(--dim);font-style:italic}
+  .kw{color:var(--kw)}
+  .st{color:var(--str)}
+  .nu{color:var(--num)}
+  .fn{color:var(--fn)}
+  .cn{color:var(--const);font-style:italic}
+  .bi{color:var(--const)}
+
+  .caret{
+    display:inline-block;width:2px;height:1.05em;background:var(--caret);
+    vertical-align:text-bottom;animation:blink 1.06s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0}}
+
+  .skiphint{
+    font-family:var(--ui);font-size:11px;color:var(--dim);
+    padding:0 0 10px 22px;opacity:0;transition:opacity .4s;
+  }
+  .skiphint.show{opacity:.75}
+
+  .run{
+    border-top:1px solid var(--line);background:var(--chrome-2);
+    max-height:0;overflow:hidden;
+    transition:max-height .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .run.open{max-height:680px;}
+  .runhead{
+    display:flex;align-items:center;gap:8px;padding:7px 12px;
+    font-size:11.5px;color:var(--dim);border-bottom:1px solid var(--line);
+    letter-spacing:.03em;text-transform:uppercase;
+  }
+  .runhead .play{color:#e8a35c}
+  .console{
+    font-family:var(--mono);font-size:13.5px;line-height:1.75;
+    padding:14px 18px 20px;background:var(--bg);min-height:120px;
+  }
+  .console .sys{color:var(--dim)}
+  .console .ok{color:var(--str)}
+  .console p{margin:0}
+
+  .ask{margin-top:14px;font-family:var(--mono);font-size:clamp(14px,2.6vw,17px);color:#f6ebdd;}
+  .choices{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap;align-items:center;}
+  button{
+    font-family:var(--mono);font-size:14px;white-space:nowrap;
+    padding:11px 26px;border-radius:6px;cursor:pointer;
+    border:1px solid var(--line);background:var(--chrome);color:var(--txt);
+    transition:transform .12s ease,background .15s,border-color .15s;
+  }
+  button:focus-visible{outline:2px solid var(--fn);outline-offset:2px}
+  #yes{
+    background:#b8603f;border-color:#d07a56;color:#fff1e6;font-weight:600;
+    transition:transform .25s cubic-bezier(.2,1.5,.4,1),background .2s;
+  }
+  #yes:hover{background:#c96d49}
+  #no.loose{position:fixed;margin:0;transition:none;}
+
+  .card{
+    margin-top:18px;border-left:2px solid var(--str);
+    padding:2px 0 2px 16px;font-family:var(--mono);font-size:13.5px;
+    line-height:1.85;color:var(--txt);
+  }
+  .card b{color:var(--const);font-weight:400;font-style:italic}
+  .card .v{color:var(--str)}
+
+  .status{
+    background:var(--chrome);border-top:1px solid var(--line);
+    display:flex;gap:18px;justify-content:flex-end;
+    padding:5px 14px;font-size:11px;color:var(--dim);
+    font-variant-numeric:tabular-nums;
+  }
+  .status .left{margin-right:auto}
+
+  @media (max-width:560px){
+    body{padding:0}
+    .win{border-radius:6px}
+    .editor{font-size:12px}
+    .console{font-size:12.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+</style>
+
+<div class="cover" id="cover">
+  <div class="invite">
+    <p class="eyebrow" id="cover-label">D-</p>
+    <h1>README</h1>
+    <p class="who" id="cover-who">받는 사람</p>
+    <hr class="rule">
+    <p class="note">생일 초대장<br>천천히 열어봐.</p>
+    <button id="open">열어보기</button>
+    <a class="rsv" id="rsv" target="_blank" rel="noopener">예약 확인하기 (캐치테이블) &rarr;</a>
+  </div>
+</div>
+
+<div class="letter" id="letter">
+  <div class="sheet">
+    <p class="dday" id="dday"></p>
+    <div class="body" id="ltext"></div>
+    <p class="sign"></p>
+    <button id="dev">개발자 버전으로 보기 &rarr;</button>
+  </div>
+</div>
+
+<div class="win" id="win">
+  <div class="titlebar">
+    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+    <span class="title">date-invite [~/projects/date-invite] &ndash; invitation.py</span>
+  </div>
+  <div class="tabs">
+    <span class="tab on">invitation.py</span>
+    <span class="tab">README.md</span>
+  </div>
+
+  <div class="editor" id="editor">
+    <div class="gutter" id="gutter"></div>
+    <pre class="code" id="code"></pre>
+  </div>
+  <div class="skiphint" id="skiphint">아무 데나 누르면 건너뜀</div>
+
+  <div class="run" id="run">
+    <div class="runhead"><span class="play">&#9654;</span> Run: invitation</div>
+    <div class="console" id="console"></div>
+  </div>
+
+  <div class="status">
+    <span class="left" id="stat">ready</span>
+    <span id="pos">1:1</span><span>UTF-8</span><span>LF</span><span>Python 3.13</span>
+  </div>
+</div>
+
+<script>
+
+  const CFG = {
+  to:        "인영",
+  celebrate: "2026-12-04",     // 생일
+  when2:     "12월 04일 (금) 생일",
+  where2:    "캐치테이블 예약 완료",
+  link:      "https://app.catchtable.co.kr/ct/invite/dining/mKu6xVvNEdcBmgysCZEV4w?reservationRef=KwB_dKx8e0yMs9kMHDbscg&pathType=D&invitorRef=IWhNWKSm5tR1zAv1eEB0Ww&inviteLogRef=ygLw6l66dwg7d9W_WD7ZbQ",
+  from:      "상익"
+};
+CFG.msg = CFG.to + "아 좋은 하루 같이 보내자";
+/* ── 편지 본문: 이 줄들만 고치면 됨 ────────── */
+CFG.letter = [
+  "인영아,",
+  "",
+  "생일 축하해. 앞으로도 잘 부탁해 ❤️.",
+  "",
+];
+
+CFG.plan = CFG.when2 + ", " + CFG.where2;
+
+/* 열어보는 날 기준으로 매번 다시 계산 */
+const DAY = 86400000, TODAY = new Date(); TODAY.setHours(0,0,0,0);
+CFG.left = Math.max(0, Math.round((new Date(CFG.celebrate + "T00:00:00") - TODAY) / DAY));
+
+/* 코드 한 줄 = 토큰 배열. [클래스, 텍스트] */
+const K=t=>["kw",t], S=t=>["st",t], C=t=>["cm",t], N=t=>["nu",t],
+      F=t=>["fn",t], X=t=>["cn",t], B=t=>["bi",t], P=t=>["",t];
+
+const LINES = [
+  [C("# invitation.py")],
+  [C("# author : " + CFG.from)],
+  [C("# target : " + CFG.to)],
+  [],
+  [K("import"), P(" datetime")],
+  [],
+  [X("BIRTHDAY"), P(" = "), B("datetime"), P("."), F("date"), P("("), N("2026"), P(", "), N("12"), P(", "), N("4"), P(")")],
+  [X("TODAY"), P("    = "), B("datetime"), P("."), F("date"), P("."), F("today"), P("()")],
+  [],
+  [X("WHEN"), P("  = "), S('"' + CFG.when2 + '"')],
+  [X("WHERE"), P(" = "), S('"' + CFG.where2 + '"')],
+  [X("LINK"), P("  = "), S('"' + CFG.link + '"'), P("  "), C("# 예약 확인")],
+  [],
+  [K("def"), P(" "), F("countdown"), P("(person):")],
+  [P("    "), S('"""')],
+  ...CFG.letter.map(l => [P("    "), S(l)]),
+  [P("    "), S('"""')],
+  [P("    left = (BIRTHDAY - TODAY).days"), P("    "), C("# 생일까지 " + CFG.left + "일")],
+  [P("    "), K("return"), P(" "), K("f"), S('"{person}아 좋은 하루 같이 보내자"')],
+  [],
+  [K("if"), P(" "), X("__name__"), P(" == "), S('"__main__"'), P(":")],
+  [P("    "), B("print"), P("("), F("countdown"), P("("), S('"' + CFG.to + '"'), P("))")],
+  [P("    "), C("# 아래 버튼 중에 하나만 눌러줘")]
+];
+
+const editor=document.getElementById("editor"),
+      gutter=document.getElementById("gutter"),
+      code=document.getElementById("code"),
+      run=document.getElementById("run"),
+      cons=document.getElementById("console"),
+      stat=document.getElementById("stat"),
+      pos=document.getElementById("pos"),
+      hint=document.getElementById("skiphint"),
+      cover=document.getElementById("cover"),
+      win=document.getElementById("win");
+
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+let skip = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let started = false;
+const doSkip=()=>{ if(started) skip=true; };
+addEventListener("keydown",doSkip);
+addEventListener("pointerdown",e=>{if(!e.target.closest("button"))doSkip();});
+
+function renderLine(tokens, n){
+  let out="", c=0;
+  for(const [cls,txt] of tokens){
+    if(c>=n) break;
+    const t = txt.slice(0, Math.max(0, n-c));
+    out += cls ? '<span class="'+cls+'">'+esc(t)+"</span>" : esc(t);
+    c += txt.length;
+  }
+  return out;
+}
+function paint(done, cur, n){
+  let html="";
+  for(const line of done) html += renderLine(line, Infinity) + "\n";
+  if(cur) html += renderLine(cur, n) + '<span class="caret"></span>';
+  code.innerHTML = html;
+  gutter.textContent = Array.from({length: done.length + (cur?1:0)}, (_,i)=>i+1).join("\n");
+  editor.scrollTop = editor.scrollHeight;
+}
+
+async function type(){
+  stat.textContent = "typing…";
+  const done=[];
+  for(let i=0;i<LINES.length;i++){
+    const line=LINES[i];
+    const len=line.reduce((a,[,t])=>a+t.length,0);
+    if(skip){ paint(done, line, len); }
+    else{
+      for(let n=1;n<=len;n++){
+        paint(done, line, n);
+        pos.textContent=(i+1)+":"+(n+1);
+        await sleep(8 + Math.random()*22);
+      }
+      if(len===0) paint(done, line, 0);
+      await sleep(len ? 70 : 140);
+    }
+    done.push(line);
+    if(i===2) hint.classList.add("show");
+  }
+  paint(done, null, 0);
+  hint.classList.remove("show");
+  stat.textContent = "Run 'invitation'";
+  await sleep(skip?0:350);
+  execute();
+}
+
+async function execute(){
+  run.classList.add("open");
+  const say=(cls,text)=>{const p=document.createElement("p");p.className=cls;p.textContent=text;cons.appendChild(p);};
+  say("sys","/usr/bin/python3 ~/projects/date-invite/invitation.py");
+  await sleep(skip?0:450);
+  say("ok","left = " + CFG.left + "   (D-" + CFG.left + ")");
+  await sleep(skip?0:250);
+
+  const ask=document.createElement("div");
+  ask.className="ask";
+  ask.textContent=CFG.msg;
+  cons.appendChild(ask);
+
+  await sleep(skip?0:300);
+  const box=document.createElement("div");
+  box.className="choices";
+  box.innerHTML='<button id="yes">좋아 &#9829;</button><button id="no">아니</button>';
+  cons.appendChild(box);
+  wire(box);
+}
+
+/* ── 도망가는 거절 버튼 ──────────────────────── */
+const TAUNTS=["아니","아니…","안 되는데","어…","메롱 :P","잡아봐","미안 못 눌러","포기해","진심?","싫어"];
+function wire(box){
+  const yes=box.querySelector("#yes"), no=box.querySelector("#no");
+  let dodges=0;
+
+  function flee(){
+    dodges++;
+    no.textContent = TAUNTS[dodges % TAUNTS.length];   // 무한 순환
+    no.classList.add("loose");
+    const w=no.offsetWidth, h=no.offsetHeight, pad=12;   // 글자 바뀐 뒤에 재서 잘림 방지
+    no.style.left = (pad + Math.random()*Math.max(0, innerWidth  - w - pad*2)) + "px";
+    no.style.top  = (pad + Math.random()*Math.max(0, innerHeight - h - pad*2)) + "px";
+    yes.style.transform = "scale(" + Math.min(1 + dodges*0.06, 1.7) + ")";
+  }
+
+  no.addEventListener("pointerdown", e=>{e.preventDefault();flee();});
+  no.addEventListener("mouseenter", flee);
+  no.addEventListener("focus", flee);
+  addEventListener("pointermove", e=>{
+    if(!no.isConnected) return;
+    const r=no.getBoundingClientRect();
+    const dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2);
+    if(dx*dx+dy*dy < 110*110) flee();
+  });
+
+  yes.addEventListener("click", ()=>accept(box));
+}
+
+async function accept(box){
+  box.remove();
+  const add=(cls,text)=>{const p=document.createElement("p");p.className=cls;p.textContent=text;cons.appendChild(p);};
+  add("ok","left = " + CFG.left + " → 0");
+  await sleep(320);
+  const card=document.createElement("div");
+  card.className="card";
+  card.textContent = CFG.plan + " ";
+  const a=document.createElement("a"); a.href=CFG.link; a.target="_blank"; a.rel="noopener"; a.textContent="예약 보기 ↗"; card.appendChild(a);
+  cons.appendChild(card);
+  await sleep(320);
+  add("sys","");
+  add("sys","Process finished with exit code 0");
+  stat.textContent="exit code 0";
+}
+
+/* ── 표지 ───────────────────────────────────── */
+document.getElementById("cover-label").textContent = CFG.left > 0 ? "D-" + CFG.left : "D-DAY";
+document.getElementById("cover-who").textContent = CFG.to + "에게";
+document.getElementById("rsv").href = CFG.link;
+
+/* ── 편지 채우기 ─────────────────────────────── */
+const letter=document.getElementById("letter");
+document.getElementById("dday").textContent = "D-" + CFG.left;
+document.querySelector(".sheet .sign").textContent = "— " + CFG.from;
+document.getElementById("ltext").innerHTML =
+  CFG.letter.map(l => l ? "<p></p>" : '<p class="gap"></p>').join("");
+document.querySelectorAll("#ltext p").forEach((p,i)=>{ p.textContent = CFG.letter[i]; });
+
+/* 표지 → 편지 */
+document.getElementById("open").addEventListener("click", ()=>{
+  cover.classList.add("gone");
+  letter.classList.add("on");
+  setTimeout(()=>cover.remove(), skip?0:550);
+  devTimer = setTimeout(goDev, 10000);   // 10초 뒤 자동 전환
+});
+
+/* 편지 → 개발자 버전 (버튼을 누르거나 10초 뒤 자동) */
+let devTimer;
+function goDev(){
+  if(started) return;
+  clearTimeout(devTimer);
+  started = true;
+  letter.classList.add("gone");
+  setTimeout(()=>{
+    letter.classList.remove("on");        // 자리까지 비움
+    win.classList.add("up");
+    scrollTo(0,0);
+    type();
+  }, skip?0:450);
+}
+document.getElementById("dev").addEventListener("click", goDev);
+</script>
+
+
+</body></html>
