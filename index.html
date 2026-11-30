@@ -314,8 +314,7 @@ CFG.msg = CFG.to + "아 좋은 하루 같이 보내자";
 CFG.letter = [
   "인영아,",
   "",
-  "생일 축하해. 앞으로도 잘 부탁해 ❤️.",
-  "",
+  "생일 축하해 ❤️",
 ];
 
 CFG.plan = CFG.when2 + ", " + CFG.where2;
@@ -447,6 +446,13 @@ function wire(box){
 
   function flee(){
     dodges++;
+    if(!no.classList.contains("loose")){                // 처음 도망갈 때: 자리와 폭을 고정해 레이아웃이 안 흔들리게
+      const r=no.getBoundingClientRect();
+      const ghost=document.createElement("span");
+      ghost.style.cssText="display:inline-block;width:"+r.width+"px;height:"+r.height+"px";
+      no.after(ghost);
+      no.style.minWidth=r.width+"px";
+    }
     no.textContent = TAUNTS[dodges % TAUNTS.length];   // 무한 순환
     no.classList.add("loose");
     const w=no.offsetWidth, h=no.offsetHeight, pad=12;   // 글자 바뀐 뒤에 재서 잘림 방지
